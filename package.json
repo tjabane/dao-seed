@@ -1,0 +1,27 @@
+{
+  "name": "dao-seed",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "chat": "bun run index.ts",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "test": "bun test",
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.1",
+    "@langchain/langgraph": "^1.7.6",
+    "@langchain/openai": "^1.8.6",
+    "langchain": "^1.6.9",
+    "zod": "^4.6.7"
+  }
+}
