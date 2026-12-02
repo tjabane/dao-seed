@@ -17,9 +17,21 @@ const readlineInterface: ReadlineInterface = createInterface({
   output: standardOutput,
 });
 
+let isInputClosed: boolean = false;
+readlineInterface.on("close", (): void => {
+  isInputClosed = true;
+});
+
 try {
-  while (true) {
-    const userMessage: string = (await readlineInterface.question("you> ")).trim();
+  while (!isInputClosed) {
+    let rawInput: string;
+    try {
+      rawInput = await readlineInterface.question("you> ");
+    } catch {
+      break;
+    }
+
+    const userMessage: string = rawInput.trim();
     if (!userMessage) continue;
     if (userMessage === "/exit" || userMessage === "/quit") break;
 

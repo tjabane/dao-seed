@@ -19,12 +19,13 @@ function findToolByName(tools: AgentTool[], toolName: string): AgentTool {
 }
 
 describe("prompt", () => {
-  test("includes date and optional extra context", () => {
+  test("includes Meng Hao persona, date, and optional extra context", () => {
     const systemPrompt: string = buildSystemPrompt({
       now: new Date("2026-12-02T12:00:00Z"),
       extraContext: "Always answer in one sentence.",
     });
 
+    expect(systemPrompt).toContain("Meng Hao");
     expect(systemPrompt).toContain("2026-12-02");
     expect(systemPrompt).toContain("Always answer in one sentence.");
   });
