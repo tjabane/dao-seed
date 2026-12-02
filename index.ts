@@ -1,14 +1,14 @@
 import { createInterface, type Interface as ReadlineInterface } from "node:readline/promises";
 import { stdin as standardInput, stdout as standardOutput } from "node:process";
 import { AIMessage, type BaseMessage } from "langchain";
-import { createJobHuntAgent, type JobHuntAgentSetup } from "./src/agent.ts";
+import { type AgentSetup, createAppAgent } from "./src/agent.ts";
 
-const jobHuntSetup: JobHuntAgentSetup = createJobHuntAgent();
+const agentSetup: AgentSetup = createAppAgent();
 let threadId: string = `chat-${Date.now()}`;
 
-console.log("dao-seed job-hunt agent (LangChain JS + mock tools)");
+console.log("dao-seed agent template (LangChain JS)");
 console.log(
-  `tools: ${jobHuntSetup.tools.map((agentTool): string => agentTool.name).join(", ")}`
+  `tools: ${agentSetup.tools.map((agentTool): string => agentTool.name).join(", ")}`
 );
 console.log("commands: /reset, /exit\n");
 
@@ -31,7 +31,7 @@ try {
 
     try {
       const agentResponse: { messages: BaseMessage[] } =
-        await jobHuntSetup.agent.invoke(
+        await agentSetup.agent.invoke(
           { messages: [{ role: "user", content: userMessage }] },
           { configurable: { thread_id: threadId } }
         );

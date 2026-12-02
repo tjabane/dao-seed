@@ -19,7 +19,7 @@
 - `src/agent.ts` — Wires LangChain `createAgent` + checkpointer.
 - `src/model.ts` — OpenAI-compatible `ChatOpenAI` factory.
 - `src/prompt.ts` — System prompt & conversation-feel instructions.
-- `src/tools.ts` — Job-hunting tools (currently mock store + tools).
+- `src/tools.ts` — Agent tools (starter `get_weather` tool; replace or expand per project).
 - `tests/` — Fast offline unit tests (`bun test` + `FakeToolCallingModel`).
 
 ## Architecture Rules
