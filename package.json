@@ -8,7 +8,8 @@
     "lint": "biome lint .",
     "lint:fix": "biome lint --write .",
     "test": "bun test",
-    "typecheck": "bun check"
+    "check": "tsc --noEmit",
+    "typecheck": "bun run check"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
